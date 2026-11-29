@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.21.0 — 2026-11-28
+
+Minor: classes of projects, the site standard, and `branch-protection` as the path to users (vdx
+`new-project-standard`, the TZ's Р2–Р5, Р9; the owner's decisions DL #7–#9). Needs vdx 0.75: an older vdx
+refuses the new predicates; it reads the set bundled with it. The profile is unchanged.
+
+- `kinds`: `site` — the targets of a site, each the best level one site of the family already holds (a Grav
+  site, vorobyev.org, www.vrbv.us on 2026-11-28); `sandbox` — nothing reaches users. The manifest names the
+  class, `[_.vdx] kind`; a project's override still wins.
+- `branch-protection` L3: every path to users waits for a check required of everyone. A Deployer recipe run by
+  hand never counts; then one of: `kind = "sandbox"`, the hosting protects the branch, or CI deploys after the
+  checks (`needs:`) and Vercel deploys nothing past them. Sites whose deploy waits for the tests rise from
+  "unknown" to L4 (telegram.vorobyev.name, www.t23b.org, vorobyev.org, the Grav site).
+- New axes, only with `kind = "site"`: `site-deploy` (recipe → smoke `/healthz` → rollback → deploy after the
+  checks) and `site-share-card` (og:image with its size in a tracked template → served by the site itself →
+  live 200 `image/png` 1200×630, by the manifest's `url`).
+- `hint` on the levels that a new site meets first: what to do, which repository shows it, whom to write to.
+
 ## v1.20.1 — 2026-11-28
 
 Patch: three predicates read live sites as they are (vdx `new-project-standard`, the TZ's Р6). The profile is
