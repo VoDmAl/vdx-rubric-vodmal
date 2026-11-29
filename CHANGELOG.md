@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.20.1 — 2026-11-28
+
+Patch: three predicates read live sites as they are (vdx `new-project-standard`, the TZ's Р6). The profile is
+unchanged.
+
+- `ci` L2–L4: the test pattern takes `composer -d <dir> test` and `composer --working-dir=<dir> test`. A site on a
+  CMS keeps the CMS's own composer.json at its root and its tools in a folder; a Grav site ran its tests on every
+  push and stood at L1.
+- `static-analysis`, PHP: the flag `phpstan_present` is "an analyzer is there" and takes mago
+  (`carthage-software/mago` or `mago.toml`) — a Tempest site checked with `mago analyse` stood at L0. The id stays.
+- `observability` L3: `package_present` with `anywhere: true` — the Sentry SDK in any tracked composer.json or
+  package.json outside `vendor/` and `node_modules/`, where a CMS plugin puts it. Needs vdx 0.73; an older vdx
+  reads the root, as before.
+
 ## v1.20.0 — 2026-11-27
 
 Minor: a new profile rule, `vercel-only-in-vercel-projects`. The rubric is unchanged.
