@@ -2,7 +2,7 @@
 title: "git.hooks: nas-info-bats-scan — a test line that cannot fail does not get committed"
 slug: nas-info-bats-scan-hook
 description: "Add nas-info's pre-commit scanner hook to the profile, release v1.22.0, doctor --fix on m3 and lft"
-status: in-progress
+status: done
 session-type: maintenance
 created: 2026-11-29
 last-updated: 2026-11-29
@@ -37,8 +37,8 @@ writes the result back with the profile version.
 
 - **State 2026-11-29 19:57 EST:** the entry, the 1.22.0 bump (both documents) and the CHANGELOG entry are in the
   working tree; `vdx doctor --fix` ran on m3 and lft, and `git hook list pre-commit` names `nas-info-bats-scan` in
-  both nas-info clones on each machine; a planted line is refused on both (DL #3, #4). Left: the commit (handed to
-  the owner), push and tag `v1.22.0`, then the letter to nas-info and the word to infra-hq.
+  both nas-info clones on each machine; a planted line is refused on both (DL #3, #4). Committed and pushed as
+  `0de4883` with tag `v1.22.0`; nas-info and infra-hq answered. Nothing open.
 - The entry was checked on m3 against three places with the shell before it went in (DL #1).
 - Release shape, by this repo's convention: profile-only change → minor, `metadata.version` 1.21.0 → **1.22.0**,
   a `## v1.22.0 — <date>` entry on top of `CHANGELOG.md` saying "The rubric is unchanged" (as v1.18.0, v1.19.0,
@@ -149,11 +149,11 @@ wants one.
 
 - [x] Add the `nas-info-bats-scan` entry after `vdx-memory` in `git.hooks` of `vdx-environment.yaml` (due: 2026-11-29)
 - [x] Bump `metadata.version` to 1.22.0 and add the v1.22.0 entry on top of `CHANGELOG.md` (draft above)
-- [ ] Commit `v1.22.0: nas-info-bats-scan — a test line that cannot fail does not get committed` (line handed to the owner 2026-11-29), then push `main` and tag `v1.22.0` — when: the owner runs the line; check: `git log -1 --oneline`, `git ls-remote --tags origin v1.22.0`
+- [x] Commit and push: `0de4883` "v1.22.0: nas-info-bats-scan — a test line that cannot fail stays out", annotated tag `v1.22.0` on it; `git ls-remote origin` shows both, 2026-11-29
 - [x] `vdx doctor --fix` on m3, then `git hook list pre-commit` in the nas-info clone names `nas-info-bats-scan`
 - [x] The same on lft (DL #3: the profile came by the synced working tree)
-- [ ] итог письмом с версией профиля — when: the commit is on origin (the hook stands on m3 and lft since 2026-11-29); then `intercom reply nas-info-bats-scan-hook --slug nas-info-bats-scan-hook-done --done "<what was done, v1.22.0, DL #4's run>" --link <commit url> --ball "nas-info — close its sidetrack; a check in its own clone if it wants one"`. A status outcome already went on 2026-11-29 as `nas-info-bats-scan-hook-outcome`, so this second one needs its own slug
-- [ ] infra-hq: the owner's obligation (its `obligations.md`, due 2026-11-30) is met — when: the commit is on origin; then pick up its outcome `vdx-rubric-nas-info-bats-scan-hook-outcome` and reply that the item can close, with the commit url
+- [x] Итог nas-info: it had checked the hook on both machines itself and closed its sidetrack (nas-info 174cf75), its outcome saying it no longer waits for the version; answered that outcome with the commit link, ball closed on both sides (`nas-info-bats-scan-hook-outcome-outcome-outcome`, in its inbox 2026-11-29 22:02)
+- [x] infra-hq: replied to `vdx-rubric-nas-info-bats-scan-hook-outcome` that the owner's item is met, ball "infra-hq — take the item off the owner's list (obligations.md, due 2026-11-30)" (`vdx-rubric-nas-info-bats-scan-hook-outcome-outcome`, in its inbox 2026-11-29 22:02)
 
 ## References
 
