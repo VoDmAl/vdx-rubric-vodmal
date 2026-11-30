@@ -48,7 +48,7 @@ and [docs/specs/environment-format.md](https://github.com/VoDmAl/vdx/blob/main/d
 
 Semver via git tags; one tag versions both documents. `metadata.version` inside
 [vdx-rubric.yaml](vdx-rubric.yaml) and [vdx-environment.yaml](vdx-environment.yaml)
-must match the git tag. Current version: `v1.5.0`.
+must match the git tag. The current version is the top entry of [CHANGELOG.md](CHANGELOG.md).
 
 ## Levels
 

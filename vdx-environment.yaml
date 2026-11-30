@@ -14,7 +14,7 @@ schema_version: "0.1"
 
 metadata:
   name: vdx-environment-vodmal
-  version: "1.21.0"
+  version: "1.22.0"
   owner: vodmal
   description: "How vodmal runs an agent in a project"
 
@@ -207,6 +207,17 @@ git:
       description: "vdx: Claude Code's memory goes into a commit only where nobody but you reads"
       event: pre-commit
       command: 'if git diff --cached --name-only -- .claude/memory | grep -q .; then vdx doctor --staged; fi'
+    # nas-info's test scanners: a commit does not take a bats line that cannot
+    # fail a test (`[ a ] && [ b ]`, `! cmd`, compound brackets) nor an unbraced
+    # `$var` before a non-ASCII character in shell source (bash 3.2 eats the
+    # value). The scanner ships in the repository (tests/bats-scan.sh --staged:
+    # the staged blobs, GIT_INDEX_FILE of a pathspec commit included), so no
+    # when_exists: 0 — commit, 1 — a hit with file and line, 2 — cannot scan,
+    # refused with the reason. A repository without that file passes in the shell.
+    - name: nas-info-bats-scan
+      description: "nas-info: a test line that cannot fail does not get committed"
+      event: pre-commit
+      command: 's="$(git rev-parse --show-toplevel 2>/dev/null)/tests/bats-scan.sh"; [ -f "$s" ] || exit 0; bash "$s" --staged'
 
 # What `vdx move` (vdx 0.40+) runs on this machine once a project's folder has
 # moved, with VDX_MOVE_FROM and VDX_MOVE_TO set: tools that keep the project's

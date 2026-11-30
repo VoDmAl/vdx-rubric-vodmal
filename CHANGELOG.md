@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.22.0 — 2026-11-29
+
+Minor: `git.hooks` gets `nas-info-bats-scan`. The rubric is unchanged.
+
+- `nas-info-bats-scan` — a `pre-commit` hook that runs nas-info's own `tests/bats-scan.sh --staged`: a bats line
+  that cannot fail a test (`[ a ] && [ b ]`, `! cmd`, compound brackets) and an unbraced `$var` before a
+  non-ASCII character in shell source do not get committed. 0 — commit, 1 — a hit with file and line, 2 — cannot
+  scan, refused with the reason. A repository without that file passes in the shell, so there is no
+  `when_exists` (nas-info `bats-scan`, the owner's word 2026-11-29: `smoke.bats` stood red three days unseen).
+
 ## v1.21.0 — 2026-11-28
 
 Minor: classes of projects, the site standard, and `branch-protection` as the path to users (vdx
