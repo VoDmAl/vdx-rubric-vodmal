@@ -1,6 +1,22 @@
 # Changelog
 
-## v1.22.0 — 2026-11-29
+## v1.23.0 — 2026-11-30
+
+Minor: the class `content`, its profile rule, and Sentry by plugin on a WordPress site. `vdx init --kind content`
+needs a vdx that bundles this set; the profile rule works on vdx 0.76 already, it reads `mise.toml` itself.
+
+- `kinds.content` — texts and media of a site, code only for checks and export (t23b-content). `site` asks for a
+  deploy of code, `sandbox` for nothing that reaches people; content reaches them. No targets yet, as with
+  `sandbox`: the first audit of such a project names them.
+- Profile rule `content-without-code-plugins`: in a project with `kind = "content"` (`[_.vdx]` or the older
+  `[vdx]`) the session starts without typesafe, security-audit and six claude.ai account skills for office files
+  (docx, pptx, xlsx, google-workspace, morning, import-memory; `skillOverrides`), about 1.7k tokens of every
+  start. mattpocock-skills, global-auth and the claude.ai connectors stay — the owner's word 2026-11-30 (infra-hq
+  `plugins-and-mcp-by-project-class`; vdx `plugins-by-project-class`).
+- `observability` L2 and L3 take `wpackagist-plugin/wp-sentry-integration`. WordPress and its plugins log through
+  PHP's `error_log`, not a library, and the plugin's own `sentry/sentry` lies in its folder outside git, where
+  `anywhere` cannot see it. The evermind blog rises from L1 to L3, its target; a WordPress site without the plugin
+  stays L1.
 
 Minor: `git.hooks` gets `nas-info-bats-scan`. The rubric is unchanged.
 
