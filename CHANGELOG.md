@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.24.0 — 2026-12-17
+
+Minor: the HQ session's auto-compact window is 600K for Opus 5.5. The rubric is unchanged.
+
+- Profile rule `hq-idle-compaction` adds `"modelSettings":{"claude-opus-5-5":{"autoCompactWindow":600000}}` to its
+  `--settings`. Since Claude Code 2.1.334 "auto" compacts most 1M models near 400K; the HQs on m3 compacted at
+  ~367k from 12-03, and idle compaction from 350k had the band 350-367k left. At 600K auto-compact comes near 567k.
+  Per model, not the top-level `autoCompactWindow`: a new model in the HQ goes back to "auto", and then the window
+  and the idle threshold are looked at again. Checked on Claude Code 2.1.337: `claude -p /autocompact` with the
+  rule's settings says "600k tokens (from settings)" for Opus 5.5 (also `[1m]`), "auto" for Sonnet 5.5. A running
+  HQ takes it on its next start. The owner's word 2026-12-17 (infra-hq `hq-compact-window`).
+- The heading of v1.22.0, which the v1.23.0 entry replaced, is back.
+
 ## v1.23.0 — 2026-11-30
 
 Minor: the class `content`, its profile rule, and Sentry by plugin on a WordPress site. `vdx init --kind content`
@@ -17,6 +30,8 @@ needs a vdx that bundles this set; the profile rule works on vdx 0.76 already, i
   PHP's `error_log`, not a library, and the plugin's own `sentry/sentry` lies in its folder outside git, where
   `anywhere` cannot see it. The evermind blog rises from L1 to L3, its target; a WordPress site without the plugin
   stays L1.
+
+## v1.22.0 — 2026-11-29
 
 Minor: `git.hooks` gets `nas-info-bats-scan`. The rubric is unchanged.
 
