@@ -5,7 +5,7 @@ description: "Release three profile changes asked by letter: --effort xhigh, con
 status: in-progress
 session-type: maintenance
 created: 2026-12-27
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 ---
 
 # Agent profile: xhigh effort for every session, Chrome for content projects, the HQ window on a new model
@@ -26,11 +26,11 @@ answered with `reply`.
 
 ## Текущая модель
 
-**С чего браться (2026-12-27):**
+**С чего браться (2026-12-28):**
 
-1. Check whether the profile reached lft: `ssh lft 'grep -m1 "  version:" ~/.vdx-environment.yaml'` says 1.28.0 or later
-2. Take the answers that came: `/vdm:intercom check --all` — the 600K window for Opus 5.6, the signal in vdx
-3. On 2027-01-11, the review of v1.28.0 by DL #5
+1. Take the answers that came: `/vdm:intercom check --all` — the 600K window for Opus 5.6 (infra-hq passes the
+   owner's word by 2026-12-30), the signal in vdx
+2. On 2027-01-11, the review of v1.28.0 by DL #5
 
 Four releases are out and pushed: v1.25.0 `content-chrome` (3bf7a45), v1.26.0 `--effort xhigh` (f1be370), v1.27.0
 `intercom-effort` (5ebc474), v1.28.0 `content-without-owner-chrome` (668ff11), which replaces the first.
@@ -156,13 +156,14 @@ fixed in vdx 55fc771, out with CLI 0.87.0.
 - [x] Release the effort flag: v1.26.0, f1be370, pushed 2026-12-27; a real start with the flags of the profile ran at
       xhigh on Sonnet 5.6
 - [x] Intercom sessions at high: v1.27.0, 5ebc474
-- [ ] The profile on lft: `~/.vdx-environment.yaml` there leads nowhere until the owner logs in and the Working volume
-      opens (due: 2026-12-28); check: `grep version: ~/.vdx-environment.yaml` on lft says 1.28.0 or later;
-      letter: lft-profile-check
+- [x] The profile on lft: 1.28.0 there on 2026-12-28 12:14 EST, the same file as HEAD, Syncthing caught up. Of the 22
+      agent sessions seen running there, 18 have `--effort`; four resumed at 08:49 EST do not and take it on their next
+      start (global-auth-gap, two of limeflow, vdx)
 - [x] `--no-chrome` for content projects: v1.28.0, 668ff11; t23b-content and infra-hq told by letter
 - [ ] Review of v1.28.0 by DL #5 (due: 2027-01-11): `python3 references/browser-use.py t23b-content <the day its sessions
-      first ran with --no-chrome> --own t23b.org`, t23b-content's own list of refusals, and the Chrome page of the
-      Claude Code docs; letter: content-browser-review
+      first ran with --no-chrome> --own t23b.org`, t23b-content's own list of refusals (in its
+      `docs/tasks/trail-pages/workitem.md`, empty on 2026-12-27), and the Chrome page of the Claude Code docs;
+      letter: content-browser-review
 - [ ] `hq-idle-compaction`: give Opus 5.6 the 600K window, or leave it on "auto" — when: the owner answers the
       question asked on the letter `hq-model-without-compact-window`; check: `/vdm:intercom check --all`
 - [x] The signal for an HQ session on a model with no window: place chosen (DL #4), brief sent to vdx
