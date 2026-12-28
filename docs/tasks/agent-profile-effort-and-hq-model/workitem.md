@@ -102,7 +102,19 @@ An automated review of the push flagged it (2026-12-27): `--chrome` with `--dang
 is read from the repository's own `mise.toml`. The first half holds: a page can carry instructions, and the browser
 has the owner's logins. `obsidian-vault-chrome` has the same mix since 2026-11-15, there on purpose: it needs the
 logins. The rule stays, the owner asked for it; one project has the class today. A Chrome profile without logins for
-content projects would remove most of it; it is offered through infra-hq.
+content projects was offered; the owner said yes in this session on 2026-12-27.
+
+Checked after that yes, on Claude Code 2.1.358: a second profile of the same Chrome does not hold.
+- The docs name no way to tie a session to a Chrome profile. `CLAUDE_CHROME_PAIRED_DEVICE_ID` exists, undocumented:
+  from settings it is ignored (a line in the debug log), and the profile format of vdx has no environment key.
+- With a made-up id in the environment the session took the one connected browser, the main Chrome, without a word:
+  with the clean profile closed, the agent is back among the logins.
+- `claudeInChromeDefaultEnabled` is true on m3: a session has the Chrome tools without `--chrome` too, so taking the
+  rule away changes nothing; `--no-chrome` does turn them off (0 Chrome tools, Playwright's stay).
+
+What holds: `--no-chrome` in the rule, and pages open in the browser of the Playwright MCP, a profile folder of its
+own outside the owner's Chrome. nycgovparks.org and lnt.org give a script 403 and open there; so do
+scoutingnnj.org and alltrails.com. In the week from 12-20 the content project opened only public sites in Chrome.
 
 ### #2. `vdx ai` takes words of the first prompt for flags
 
@@ -117,8 +129,9 @@ A session whose first prompt names `--effort xhigh` is reported as matching the 
 - [x] Intercom sessions at high: v1.27.0, 5ebc474
 - [ ] The profile on lft: `~/.vdx-environment.yaml` there leads nowhere until the owner logs in and the Working volume
       opens (due: 2026-12-28); check: `grep version: ~/.vdx-environment.yaml` on lft says 1.27.0 or later
-- [ ] The owner's word on a Chrome profile without logins for content projects (Sidetrack #1) — when: infra-hq passes
-      it on; a yes is a change of its own
+- [ ] `content-chrome`: `--no-chrome` instead of `--chrome`, pages through Playwright (Sidetrack #1) — when: the owner
+      answers the question asked in this session on 2026-12-27; it turns round their request of 12-25. After a yes:
+      v1.28.0, a letter to t23b-content on how to open pages, a line to infra-hq that the question is settled
 - [ ] `hq-idle-compaction`: give Opus 5.6 the 600K window, or leave it on "auto" — when: the owner answers the
       question asked on the letter `hq-model-without-compact-window`; check: `/vdm:intercom check --all`
 - [x] The signal for an HQ session on a model with no window: place chosen (DL #4), brief sent to vdx
