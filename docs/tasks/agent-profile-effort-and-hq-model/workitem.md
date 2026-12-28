@@ -2,7 +2,7 @@
 title: "Agent profile: xhigh effort for every session, Chrome for content projects, the HQ window on a new model"
 slug: agent-profile-effort-and-hq-model
 description: "Release three profile changes asked by letter: --effort xhigh, content-chrome, the HQ model signal"
-status: ready
+status: in-progress
 session-type: maintenance
 created: 2026-12-27
 last-updated: 2026-12-27
@@ -26,11 +26,9 @@ answered with `reply`.
 
 ## Текущая модель
 
-**С чего браться (2026-12-27):**
-
-1. Commit the rule `content-chrome`, already in the working tree, as a release of its own (v1.25.0)
-2. Add `--effort, xhigh` to `agent.args` with its comment, as the next release (v1.26.0); answer the letter
-3. The HQ window and the signal for a new model, by the owner's answer
+**С чего браться (2026-12-27, evening):** the three releases are out and pushed: v1.25.0 `content-chrome` (3bf7a45),
+v1.26.0 `--effort xhigh` (f1be370), v1.27.0 `intercom-effort` (5ebc474). What is left waits on others: the owner's
+answer about the 600K window, the signal in vdx, the profile on lft. Each is an item below.
 
 - `--effort xhigh` holds in every case tried on 2026-12-27 (Claude Code 2.1.358), effort read from the transcript:
 
@@ -72,20 +70,59 @@ says whose the edit is and hands it over. That the owner reads it the same way w
 **Why:** each has its own origin and can be taken back alone.
 **Implication:** `content-chrome` first, since it lies in the working tree; then the effort flag.
 
+### #3 / 2026-12-27 / Intercom sessions run at high
+
+**Source:** user
+**Basis:** user-stated
+**Basis-detail:** the owner's idea of a lower level for some focused or intercom sessions, then «да» to the proposal of
+the vdx session: HQ, plain and focused at xhigh, intercom at high, one focused start at its own level by a new key of
+`vdx ai`. Read in that session's dialogue; the letter is `intercom-effort-high`.
+**Context:** it came after v1.26.0 was pushed, so it is a release of its own, v1.27.0.
+**Why:** nobody sits at an intercom session, and medium is the level the owner found too weak.
+**Implication:** the profile rule `intercom-effort`; the key `--effort` of `vdx ai` is made in vdx.
+
+### #4 / 2026-12-27 / The HQ window signal is a line of `vdx ai --check`
+
+**Source:** assistant
+**Basis:** observed
+**Basis-detail:** probes in print mode on Claude Code 2.1.358: the `SessionStart` input has `model` with source `compact`,
+not with `startup` or `resume`; `UserPromptSubmit` has none. An interactive session was not probed.
+**Context:** the place was left to this project (letter `hq-model-without-compact-window`).
+**Why:** `--check` already runs at every start, resume and compaction, knows the HQ mode and reads the profile;
+`vdx doctor` does not see a session's model. After `resume` the model comes from the transcript's last answer; a new
+conversation stays silent until its first compaction.
+**Implication:** the code is vdx's: brief `vdx/hq-model-without-window-signal`. The list of models comes from the
+profile, so an answer about Opus 5.6 changes nothing in it.
+
 ## Sidetracks
+
+### #1. `content-chrome` gives an agent that reads untrusted pages the owner's signed-in Chrome
+
+An automated review of the push flagged it (2026-12-27): `--chrome` with `--dangerously-skip-permissions`, and the class
+is read from the repository's own `mise.toml`. The first half holds: a page can carry instructions, and the browser
+has the owner's logins. `obsidian-vault-chrome` has the same mix since 2026-11-15, there on purpose: it needs the
+logins. The rule stays, the owner asked for it; one project has the class today. A Chrome profile without logins for
+content projects would remove most of it; it is offered through infra-hq.
+
+### #2. `vdx ai` takes words of the first prompt for flags
+
+A session whose first prompt names `--effort xhigh` is reported as matching the profile without having the flag:
+`missingArgs` reads the whole command line. Brief `vdx/missing-args-reads-prompt`.
 
 ## Next actions
 
-- [ ] Release `content-chrome` (v1.25.0): the version in both files, a CHANGELOG heading above v1.24.0, tag, push;
-      `reply` to `content-chrome-profile-rule`
-- [ ] Release the effort flag (v1.26.0): `args: [--dangerously-skip-permissions, --effort, xhigh]` and a comment: why
-      the flag, why not the variable, that the level changes in this one line; `reply` to
-      `effort-flag-in-agent-profile` with the commit, the table above and whether the profile reached lft
+- [x] Release `content-chrome`: v1.25.0, 3bf7a45, pushed 2026-12-27
+- [x] Release the effort flag: v1.26.0, f1be370, pushed 2026-12-27; a real start with the flags of the profile ran at
+      xhigh on Sonnet 5.6
+- [x] Intercom sessions at high: v1.27.0, 5ebc474
+- [ ] The profile on lft: `~/.vdx-environment.yaml` there leads nowhere until the owner logs in and the Working volume
+      opens (due: 2026-12-28); check: `grep version: ~/.vdx-environment.yaml` on lft says 1.27.0 or later
+- [ ] The owner's word on a Chrome profile without logins for content projects (Sidetrack #1) — when: infra-hq passes
+      it on; a yes is a change of its own
 - [ ] `hq-idle-compaction`: give Opus 5.6 the 600K window, or leave it on "auto" — when: the owner answers the
       question asked on the letter `hq-model-without-compact-window`; check: `/vdm:intercom check --all`
-- [ ] The signal for an HQ session on a model with no window in the rule: choose the place (the vdx plugin's
-      session-start line, which already compares a session's flags with the profile, is the first candidate; not
-      looked into) and build it or send the brief to its owner; `reply` to `hq-model-without-compact-window`
+- [x] The signal for an HQ session on a model with no window: place chosen (DL #4), brief sent to vdx
+- [ ] The signal is built — when: vdx replies to `hq-model-without-window-signal`; check: `/vdm:intercom check --all`
 
 ## References
 
