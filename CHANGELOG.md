@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.25.0 — 2026-12-27
+
+Minor: a content project's agent gets the owner's Chrome. The rubric is unchanged.
+
+- Profile rule `content-chrome`: in a project with `kind = "content"` (`[_.vdx]` or the older `[vdx]`) the session
+  starts with `--chrome`, Claude in Chrome: the sites it reads often refuse a script. The same class test as
+  `content-without-code-plugins`. Checked with `vdx ai --dry-run` (vdx 0.86.0): t23b-content gets `--chrome`, a
+  project of another class does not. A running session takes it on its next start. Asked by the owner 2026-12-25
+  (t23b-content `content-chrome-profile-rule`).
+
 ## v1.24.0 — 2026-12-17
 
 Minor: the HQ session's auto-compact window is 600K for Opus 5.5. The rubric is unchanged.

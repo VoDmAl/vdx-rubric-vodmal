@@ -14,7 +14,7 @@ schema_version: "0.1"
 
 metadata:
   name: vdx-environment-vodmal
-  version: "1.24.0"
+  version: "1.25.0"
   owner: vodmal
   description: "How vodmal runs an agent in a project"
 
@@ -124,6 +124,17 @@ agent:
       description: "Obsidian vault (wiki/vault-health.md): the agent drives Chrome through Claude in Chrome"
       if:
         has_file: {path: wiki/vault-health.md}
+      args: [--chrome]
+    # A content project (t23b-content) reads the sites of Scout councils and
+    # parks, which often refuse a script; the agent opens these public pages in
+    # the owner's Chrome. Same class test as content-without-code-plugins.
+    # Asked by the owner 2026-12-25.
+    - id: content-chrome
+      description: "Content project (kind = \"content\"): the agent reads public pages through Claude in Chrome"
+      if:
+        any_of:
+          - config_value: {path: mise.toml, jsonpath: _.vdx.kind, equals: content}
+          - config_value: {path: mise.toml, jsonpath: vdx.kind, equals: content}
       args: [--chrome]
 
 session:
