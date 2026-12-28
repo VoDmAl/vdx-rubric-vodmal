@@ -14,13 +14,21 @@ schema_version: "0.1"
 
 metadata:
   name: vdx-environment-vodmal
-  version: "1.25.0"
+  version: "1.26.0"
   owner: vodmal
   description: "How vodmal runs an agent in a project"
 
 agent:
   command: claude
-  args: [--dangerously-skip-permissions]
+  # Every session runs at xhigh effort; to change the level, change it here. Claude
+  # Code keeps the effort per model (modelSettings.<model>.effortLevel in
+  # ~/.claude/settings.json), and a new model starts at its own default: Opus 5.6
+  # ran at medium from 2026-12-22 until that was noticed on 12-27. The flag holds
+  # for any model, after /model and --continue too (tried on 2.1.358). Not
+  # CLAUDE_CODE_EFFORT_LEVEL: by the docs it outranks /effort, and the level could
+  # not be changed inside a session. A running session takes it on its next
+  # start. The owner's words 2026-12-27 (infra-hq effort-flag-in-agent-profile).
+  args: [--dangerously-skip-permissions, --effort, xhigh]
   resume_args: [--continue]
   # The project's intercom session (vdx ai --intercom, vdx 0.36+) starts with this
   # prompt: the inbox is its work — each letter taken, handled, answered —

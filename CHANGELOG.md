@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.26.0 — 2026-12-27
+
+Minor: every session starts at xhigh effort, whatever the model. The rubric is unchanged.
+
+- `agent.args` gets `--effort xhigh`. Claude Code keeps the effort per model, so each new model started at its own
+  default: Opus 5.6 ran at medium from 2026-12-22 until it was noticed on 12-27. Checked on Claude Code 2.1.358, the
+  effort read from the transcripts: a model with no saved level goes from medium to xhigh; `--continue` with the
+  flag and `/model` inside the session keep xhigh. `vdx ai --dry-run` (vdx 0.86.0) builds the command for a plain
+  start, `--hq` and `--focused`. A flag, not `CLAUDE_CODE_EFFORT_LEVEL`: by the docs the variable outranks
+  `/effort`. A running session takes it on its next start. The owner's words 2026-12-27 (infra-hq
+  `effort-flag-in-agent-profile`).
+
 ## v1.25.0 — 2026-12-27
 
 Minor: a content project's agent gets the owner's Chrome. The rubric is unchanged.
