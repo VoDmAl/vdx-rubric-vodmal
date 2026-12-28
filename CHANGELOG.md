@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.27.0 — 2026-12-27
+
+Minor: a project's intercom session runs at high effort. The rubric is unchanged.
+
+- Profile rule `intercom-effort` (`session: intercom`): `--effort high` after the `--effort xhigh` of `agent.args`;
+  HQ, plain and focused sessions stay at xhigh. Of two flags Claude Code 2.1.358 takes the last: a probe with both
+  ran at high by its transcript. `vdx ai --dry-run` (vdx 0.86.0) gives the second flag to `--intercom` alone. Not
+  measured: the quality of an intercom session's work at high. Needs vdx 0.67: an older one skips `session` and
+  gives high to every session. The owner's word 2026-12-27 (vdx `intercom-effort-high`).
+
 ## v1.26.0 — 2026-12-27
 
 Minor: every session starts at xhigh effort, whatever the model. The rubric is unchanged.

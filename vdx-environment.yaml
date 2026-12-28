@@ -14,13 +14,14 @@ schema_version: "0.1"
 
 metadata:
   name: vdx-environment-vodmal
-  version: "1.26.0"
+  version: "1.27.0"
   owner: vodmal
   description: "How vodmal runs an agent in a project"
 
 agent:
   command: claude
-  # Every session runs at xhigh effort; to change the level, change it here. Claude
+  # Every session runs at xhigh effort (an intercom one at high, the rule
+  # intercom-effort below); to change the level, change it here. Claude
   # Code keeps the effort per model (modelSettings.<model>.effortLevel in
   # ~/.claude/settings.json), and a new model starts at its own default: Opus 5.6
   # ran at medium from 2026-12-22 until that was noticed on 12-27. The flag holds
@@ -105,6 +106,21 @@ agent:
           - config_value: {path: mise.toml, jsonpath: _.vdx.kind, equals: content}
           - config_value: {path: mise.toml, jsonpath: vdx.kind, equals: content}
       args: [--settings, '{"enabledPlugins":{"typesafe@typesafe-ai":false,"security-audit@netresearch-claude-code-marketplace":false},"skillOverrides":{"anthropic-skills:docx":"off","anthropic-skills:pptx":"off","anthropic-skills:xlsx":"off","anthropic-skills:google-workspace":"off","anthropic-skills:morning":"off","anthropic-skills:import-memory":"off"}}']
+    # The project's intercom session runs at high, a step below the xhigh of
+    # agent.args: it handles letters and writes no code. Not medium: nobody sits
+    # at it, and medium is the level the owner found too weak. Of two --effort
+    # flags Claude Code takes the last (tried on 2.1.358), and vdx puts a rule's
+    # args after agent.args. A rule must have an `if`; this one always holds, no
+    # project has a .vdx-never. vdx 0.67+: an older one skips `session` and
+    # would give high to every session. Before the channel flag below, like the
+    # rules above. The owner's word 2026-12-27 (vdx intercom-effort-high).
+    - id: intercom-effort
+      description: "The project's intercom session runs at effort high; every other session at the level in agent.args"
+      if:
+        not:
+          has_file: {path: .vdx-never}
+      session: intercom
+      args: [--effort, high]
     # echelon sends its consumers' agents Claude Code channel events: mail
     # while the project's mail window is open (mail.watch), and to every
     # consumer "the project's slice is complete". A session started without
