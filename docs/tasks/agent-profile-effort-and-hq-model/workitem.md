@@ -26,9 +26,10 @@ answered with `reply`.
 
 ## Текущая модель
 
-**С чего браться (2026-12-27, evening):** the three releases are out and pushed: v1.25.0 `content-chrome` (3bf7a45),
-v1.26.0 `--effort xhigh` (f1be370), v1.27.0 `intercom-effort` (5ebc474). What is left waits on others: the owner's
-answer about the 600K window, the signal in vdx, the profile on lft. Each is an item below.
+**С чего браться (2026-12-27, evening):** four releases are out and pushed: v1.25.0 `content-chrome` (3bf7a45),
+v1.26.0 `--effort xhigh` (f1be370), v1.27.0 `intercom-effort` (5ebc474), v1.28.0 `content-without-owner-chrome`
+(668ff11), which replaces the first. What is left: the review of v1.28.0 on 2027-01-11, the owner's answer about the
+600K window, the signal in vdx, the profile on lft. Each is an item below.
 
 - `--effort xhigh` holds in every case tried on 2026-12-27 (Claude Code 2.1.358), effort read from the transcript:
 
@@ -94,6 +95,29 @@ conversation stays silent until its first compaction.
 **Implication:** the code is vdx's: brief `vdx/hq-model-without-window-signal`. The list of models comes from the
 profile, so an answer about Opus 5.6 changes nothing in it.
 
+### #5 / 2026-12-27 / A content project opens pages in Playwright, not in the owner's Chrome; the effect is measured
+
+**Source:** user
+**Basis:** user-stated
+**Basis-detail:** the owner, asked to choose between `--no-chrome` and `--chrome`: «Как скажешь, тут сложно мне что-то
+разумное тебе ответить. Главное измерять эффект принятого решения чтобы пересмотреть если решение неверное или если
+появятся иные возможности в будущем». The choice is the assistant's, the measuring is the owner's condition.
+**Context:** Sidetrack #1. On 12-25 the owner had asked for the Chrome extension for this work.
+**Why:** the agent reads other people's pages without permission prompts; the owner's Chrome holds their logins, and
+no setting ties a session to a clean profile.
+**Implication:** v1.28.0 (668ff11). Measured by `references/browser-use.py` from the transcripts, outside pages only.
+Before the change, 2026-12-14 to 12-27 on m3:
+
+| Browser | Opened | Refused |
+|---|---|---|
+| Chrome | 58 | 1 (2%, ebay.com) |
+| Playwright | 1 | 0 |
+| WebFetch, for comparison | 68 | 17 (25%) |
+
+Looked at again if Playwright is refused by more than 10% of the pages or by 3 sites that Chrome opens, if the content
+agent names a page it needed and could not read, or if Claude Code learns to tie a session to a Chrome profile. Fewer
+than 20 openings by the review: too few to judge, two more weeks.
+
 ## Sidetracks
 
 ### #1. `content-chrome` gives an agent that reads untrusted pages the owner's signed-in Chrome
@@ -119,7 +143,8 @@ scoutingnnj.org and alltrails.com. In the week from 12-20 the content project op
 ### #2. `vdx ai` takes words of the first prompt for flags
 
 A session whose first prompt names `--effort xhigh` is reported as matching the profile without having the flag:
-`missingArgs` reads the whole command line. Brief `vdx/missing-args-reads-prompt`.
+`missingArgs` reads the whole command line. Brief `vdx/missing-args-reads-prompt`;
+fixed in vdx 55fc771, out with CLI 0.87.0.
 
 ## Next actions
 
@@ -128,10 +153,11 @@ A session whose first prompt names `--effort xhigh` is reported as matching the 
       xhigh on Sonnet 5.6
 - [x] Intercom sessions at high: v1.27.0, 5ebc474
 - [ ] The profile on lft: `~/.vdx-environment.yaml` there leads nowhere until the owner logs in and the Working volume
-      opens (due: 2026-12-28); check: `grep version: ~/.vdx-environment.yaml` on lft says 1.27.0 or later
-- [ ] `content-chrome`: `--no-chrome` instead of `--chrome`, pages through Playwright (Sidetrack #1) — when: the owner
-      answers the question asked in this session on 2026-12-27; it turns round their request of 12-25. After a yes:
-      v1.28.0, a letter to t23b-content on how to open pages, a line to infra-hq that the question is settled
+      opens (due: 2026-12-28); check: `grep version: ~/.vdx-environment.yaml` on lft says 1.28.0 or later
+- [x] `--no-chrome` for content projects: v1.28.0, 668ff11; t23b-content and infra-hq told by letter
+- [ ] Review of v1.28.0 by DL #5 (due: 2027-01-11): `python3 references/browser-use.py t23b-content <the day its sessions
+      first ran with --no-chrome> --own t23b.org`, t23b-content's own list of refusals, and the Chrome page of the
+      Claude Code docs; the letter `content-browser-review` to this project starts it
 - [ ] `hq-idle-compaction`: give Opus 5.6 the 600K window, or leave it on "auto" — when: the owner answers the
       question asked on the letter `hq-model-without-compact-window`; check: `/vdm:intercom check --all`
 - [x] The signal for an HQ session on a model with no window: place chosen (DL #4), brief sent to vdx
