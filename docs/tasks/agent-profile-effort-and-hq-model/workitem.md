@@ -26,10 +26,14 @@ answered with `reply`.
 
 ## Текущая модель
 
-**С чего браться (2026-12-27, evening):** four releases are out and pushed: v1.25.0 `content-chrome` (3bf7a45),
-v1.26.0 `--effort xhigh` (f1be370), v1.27.0 `intercom-effort` (5ebc474), v1.28.0 `content-without-owner-chrome`
-(668ff11), which replaces the first. What is left: the review of v1.28.0 on 2027-01-11, the owner's answer about the
-600K window, the signal in vdx, the profile on lft. Each is an item below.
+**С чего браться (2026-12-27):**
+
+1. Check whether the profile reached lft: `ssh lft 'grep -m1 "  version:" ~/.vdx-environment.yaml'` says 1.28.0 or later
+2. Take the answers that came: `/vdm:intercom check --all` — the 600K window for Opus 5.6, the signal in vdx
+3. On 2027-01-11, the review of v1.28.0 by DL #5
+
+Four releases are out and pushed: v1.25.0 `content-chrome` (3bf7a45), v1.26.0 `--effort xhigh` (f1be370), v1.27.0
+`intercom-effort` (5ebc474), v1.28.0 `content-without-owner-chrome` (668ff11), which replaces the first.
 
 - `--effort xhigh` holds in every case tried on 2026-12-27 (Claude Code 2.1.358), effort read from the transcript:
 
@@ -153,11 +157,12 @@ fixed in vdx 55fc771, out with CLI 0.87.0.
       xhigh on Sonnet 5.6
 - [x] Intercom sessions at high: v1.27.0, 5ebc474
 - [ ] The profile on lft: `~/.vdx-environment.yaml` there leads nowhere until the owner logs in and the Working volume
-      opens (due: 2026-12-28); check: `grep version: ~/.vdx-environment.yaml` on lft says 1.28.0 or later
+      opens (due: 2026-12-28); check: `grep version: ~/.vdx-environment.yaml` on lft says 1.28.0 or later;
+      letter: lft-profile-check
 - [x] `--no-chrome` for content projects: v1.28.0, 668ff11; t23b-content and infra-hq told by letter
 - [ ] Review of v1.28.0 by DL #5 (due: 2027-01-11): `python3 references/browser-use.py t23b-content <the day its sessions
       first ran with --no-chrome> --own t23b.org`, t23b-content's own list of refusals, and the Chrome page of the
-      Claude Code docs; the letter `content-browser-review` to this project starts it
+      Claude Code docs; letter: content-browser-review
 - [ ] `hq-idle-compaction`: give Opus 5.6 the 600K window, or leave it on "auto" — when: the owner answers the
       question asked on the letter `hq-model-without-compact-window`; check: `/vdm:intercom check --all`
 - [x] The signal for an HQ session on a model with no window: place chosen (DL #4), brief sent to vdx
