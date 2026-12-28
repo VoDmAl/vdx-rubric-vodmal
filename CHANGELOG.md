@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.28.0 — 2026-12-27
+
+Minor: a content project's agent no longer reaches the owner's Chrome. The rubric is unchanged.
+
+- Profile rule `content-without-owner-chrome` replaces `content-chrome`: `--no-chrome` instead of `--chrome`; public
+  pages open in the browser of the Playwright MCP, a profile folder of its own. The agent reads other people's pages
+  without permission prompts, and the owner's Chrome holds their logins. A second Chrome profile was tried first and
+  does not hold: Claude Code 2.1.358 cannot be tied to one and takes whichever is connected. Checked: `--no-chrome`
+  leaves 0 Chrome tools and keeps Playwright's; four sites open in it, two of which give a script 403. The effect is
+  measured and looked at again on 2027-01-11 (`docs/tasks/agent-profile-effort-and-hq-model`). A running session
+  takes it on its next start.
+
 ## v1.27.0 — 2026-12-27
 
 Minor: a project's intercom session runs at high effort. The rubric is unchanged.

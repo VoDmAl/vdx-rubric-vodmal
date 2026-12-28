@@ -14,7 +14,7 @@ schema_version: "0.1"
 
 metadata:
   name: vdx-environment-vodmal
-  version: "1.27.0"
+  version: "1.28.0"
   owner: vodmal
   description: "How vodmal runs an agent in a project"
 
@@ -150,16 +150,24 @@ agent:
         has_file: {path: wiki/vault-health.md}
       args: [--chrome]
     # A content project (t23b-content) reads the sites of Scout councils and
-    # parks, which often refuse a script; the agent opens these public pages in
-    # the owner's Chrome. Same class test as content-without-code-plugins.
-    # Asked by the owner 2026-12-25.
-    - id: content-chrome
-      description: "Content project (kind = \"content\"): the agent reads public pages through Claude in Chrome"
+    # parks, which often refuse a script. It opens them in the browser of the
+    # Playwright MCP, whose profile folder is its own, not in the owner's Chrome:
+    # the agent runs without permission prompts, and a page that carries
+    # instructions must not meet the owner's logins. --no-chrome, not the mere
+    # absence of --chrome: claudeInChromeDefaultEnabled in ~/.claude.json turns
+    # Chrome on for every session. A second Chrome profile does not hold: Claude
+    # Code 2.1.358 ties no session to one and takes whichever is connected.
+    # v1.25.0-v1.27.0 had --chrome here (content-chrome, asked 2026-12-25); the
+    # owner left the choice to the agent 2026-12-27, the effect to be measured:
+    # docs/tasks/agent-profile-effort-and-hq-model, review 2027-01-11. Same class
+    # test as content-without-code-plugins.
+    - id: content-without-owner-chrome
+      description: "Content project (kind = \"content\"): no Claude in Chrome; public pages open in the Playwright browser"
       if:
         any_of:
           - config_value: {path: mise.toml, jsonpath: _.vdx.kind, equals: content}
           - config_value: {path: mise.toml, jsonpath: vdx.kind, equals: content}
-      args: [--chrome]
+      args: [--no-chrome]
 
 session:
   multiplexer: tmux          # tmux | none; without tmux installed, runs in this terminal
