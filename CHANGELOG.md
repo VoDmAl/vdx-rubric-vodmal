@@ -1,5 +1,29 @@
 # Changelog
 
+## v1.29.0 — 2027-01-02
+
+Minor: a site's axes ask for the thing itself, not for the file another stack keeps it in. The profile is unchanged.
+
+Audit told sites without Traefik, or on Laravel, Symfony or WordPress, to add files and packages for the predicate's
+sake. Needs vdx 0.90: an older one refuses this file by name (`vdx audit` scores with the set bundled in it, so nothing
+changes there until the upgrade).
+
+- `shared-infra-drift` applies only where there is a local copy of Traefik (`misc/traefik-global`): its description said
+  so, the condition was missing.
+- `shared-infra` L1 takes a service behind Traefik (`traefik.enable`), which publishes no `ports:`.
+- `reproducibility` L1 takes the task `up`: the level is "starts with one command", Docker or not.
+- `observability` L2 takes `laravel/framework` and `symfony/monolog-bundle`, which bring monolog; L3 takes
+  `sentry/sentry-laravel`.
+- `secrets-config` L2 takes Symfony's own sample: a committed `.env` with `.env.local` in `.gitignore`.
+- `site-deploy` L2 takes a smoke test of the site's pages at the manifest's `url` (`deploy_smokes_url`), not only
+  `/healthz`; L3 asks for a call of the task `rollback` (`deploy_calls_task`), not for the word: a comment had it, and so
+  did a call of `deploy:rollback`, which Deployer 7 does not have. The hint names `invoke('rollback')`.
+- `site-share-card` L1 takes the tags on the live home page (`live_share_card: { check: tags }`): a CMS prints them from a
+  plugin that is not in git. Offline the level is then "not checked", not L0.
+
+Measured with `VDX_OFFLINE=1 vdx audit --rubric` before and after on eleven checkouts (ten projects): only the axes above
+moved, no project's overall level did.
+
 ## v1.28.0 — 2026-12-27
 
 Minor: a content project's agent no longer reaches the owner's Chrome. The rubric is unchanged.
